@@ -4,6 +4,7 @@ import "./darts/base.js";
 import "./darts/saved.js";
 import "./darts/model.js";
 import "./darts/styles.js";
+import "./darts/scene-kit.js";
 import "./darts/scene.js";
 import "./darts/card.js";
 import "./darts/mini.js";

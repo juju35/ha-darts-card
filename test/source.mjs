@@ -21,6 +21,7 @@ export {
   threeDartAvg,
   normalizeConfig,
   dartsScene,
+  slates,
   DT_CSS,
   STRINGS,
   DartsCard,

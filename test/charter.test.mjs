@@ -3,7 +3,7 @@ import { test } from "node:test";
 import * as csstree from "css-tree";
 import { mod } from "./source.mjs";
 
-const { DT_CSS, dartsScene } = mod;
+const { DT_CSS, applyDart, createMatch, dartsScene, slates } = mod;
 
 test("all CSS rules parse cleanly with css-tree", () => {
   const errors = [];
@@ -35,17 +35,32 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["board", "cricket", "leaderboard"]) {
-    for (const night of [false, true]) {
-      const svg = dartsScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const state = { night, slates: [{ name: "Alex", score: 261, before: [501, 441] }, { name: "Sam", score: 316, before: [] }], turn: 0, thrown: ["T20", "B", "0"] };
+    const svg = dartsScene({ ...state, uid: "t1" });
+    assert.ok(svg.includes('viewBox="0 0 520 90"') && svg.includes('id="t1sky"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(!dartsScene({ ...state, uid: "t2" }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const match = createMatch(["Alex", "Sam"], "501");
+  const scene = (m = match) => dartsScene({ night: false, uid: "t1", ...slates(m) });
+  assert.ok(scene().includes(">ALEX</text>") && scene().includes(">SAM</text>"));
+  const empty = scene();
+  applyDart(match, 20, 3);
+  assert.ok(scene().includes(">441</text>") && scene() !== empty);
+  applyDart(match, 20, 3);
+  applyDart(match, 20, 1);
+  assert.deepEqual(slates(match), { slates: [{ name: "Alex", score: 361, before: [501] }, { name: "Sam", score: 501, before: [] }], turn: 1, thrown: [] });
+  assert.ok(!scene(createMatch(["<b>@</b>", "#000000"], "501")).includes("<B>"), "a name stays text");
+  assert.equal(slates({ ...createMatch(["A", "B", "C"], "501"), turn: 2 }).slates[0].name, "C");
 });
 
 test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
   const veil = mod.DT_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
-  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+  assert.match(veil, /inset: 0 0 8px;/);
 });

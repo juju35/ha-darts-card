@@ -99,6 +99,17 @@ function nextTurn(match) {
   return match;
 }
 
+// What the header shows: the two players on the slates (those of the turn, when there are more), the last three scores
+// each of them crossed out, and the darts of the turn.
+export function slates(match) {
+  const first = match.turn - (match.turn % 2);
+  const shown = match.players.slice(first, first + 2).map((p, i) => {
+    const before = (match.past ?? []).filter((m) => m.turn === first + i && !m.turnDarts.length).map((m) => m.players[first + i].score);
+    return { name: p.name, score: p.score, before: [...new Set(before)].filter((v) => v !== p.score).slice(-3) };
+  });
+  return { slates: shown, turn: match.turn - first, thrown: match.turnDarts };
+}
+
 export function threeDartAvg(player) {
   if (!player?.darts) return 0;
   return Math.round(((player.pointsScored / player.darts) * 3) * 10) / 10;

@@ -10,3 +10,4 @@
 - **Wins counted by themselves** in counters of Home Assistant.
 - **A dart taken back** with the Undo button, and the board played with the keyboard.
 - **Visual editor** for both cards, light and dark themes, 22 languages.
+- **A header that follows the match**: the scores in chalk on the cabinet, the former ones crossed out, and the darts of the turn where they landed.

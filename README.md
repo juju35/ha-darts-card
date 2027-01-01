@@ -34,6 +34,7 @@ Lovelace card to score 301, 501 or Cricket on a dartboard and keep a household l
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others
+- **A header that follows the match**: the scores in chalk on the cabinet, the former ones crossed out, and the darts of the turn where they landed
 - No external dependency: the scenes and the icons are drawn in SVG
 
 ### Darts

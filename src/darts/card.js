@@ -2,7 +2,7 @@ import { CardBase, esc } from "./base.js";
 import { followSaved, keepSaved, loadSaved } from "./saved.js";
 import { DT_ICONS, dartsScene, svgPath, zoomButton } from "./scene.js";
 import { DT_CSS } from "./styles.js";
-import { applyDart, CRICKET_TARGETS, createMatch, DART_SECTORS, normalizeConfig, readMatch, threeDartAvg, undoDart } from "./model.js";
+import { CRICKET_TARGETS, DART_SECTORS, applyDart, createMatch, normalizeConfig, readMatch, slates, threeDartAvg, undoDart } from "./model.js";
 
 function polar(cx, cy, r, deg) {
   const rad = ((deg - 90) * Math.PI) / 180;
@@ -199,7 +199,7 @@ export class DartsCard extends CardBase {
     const pillTxt = m.mode === "cricket" ? "Cricket" : m.mode;
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}`;
-    const art = cfg.illustration ? `${dartsScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${dartsScene({ night, uid: this._uid, ...slates(m) })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(DT_ICONS.target)}</div>
         <div class="titles">
