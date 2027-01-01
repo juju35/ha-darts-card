@@ -19,23 +19,42 @@ Lovelace card to score 301, 501 or Cricket on a dartboard and keep a household l
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-darts-card&category=plugin)
 
+| Card | Type | What it shows |
+|---|---|---|
+| Darts | `custom:darts-card` | The illustrated header, then one of three layouts: `board`, `cricket`, `leaderboard` |
+| Darts Mini | `custom:darts-mini-card` | The header alone; a button unfolds the full card |
+
 ## Features
 
-### Dartboard (`layout: board`)
-- Interactive SVG dartboard with single, double, triple, outer bull (25), bullseye (50) and miss buttons, plus 3-dart average tracking.
+- **The match survives a reload**: it is kept in the browser of the screen it is played on
+- **A bust gives the score back** and hands the turn over
+- **Wins counted by themselves** in counters of Home Assistant
+- Visual editor for both cards
+- Light and dark themes
+- 22 languages, those of Home Assistant; English is used for the others
+- No external dependency: the scenes and the icons are drawn in SVG
 
-### Cricket (`layout: cricket`)
-- Marks (`/` / `X` / `⊗`) and points across `20–15` and `Bull`.
+### Darts
 
-### Leaderboard (`layout: leaderboard`)
-- Household wins and 3-dart averages.
+- **Dartboard (`board`)**: 301, 501 or Cricket, scored by tapping the board: singles, doubles, trebles and bull.
+- **Cricket (`cricket`)**: The marks of each player from 20 to 15 and bull, above the board.
+- **Leaderboard (`leaderboard`)**: Wins and averages of the household.
 
-### Mini card (`custom:darts-mini-card`)
-- Compact 90 px illustrated banner stopping on the ground bar, with a top-right detail button (`mdi:arrow-expand` / `mdi:arrow-collapse`).
+### Darts Mini
+
+- The same header, alone, 90 px high
+- A detail button that unfolds the full card, and folds it back
+
+## Supported integrations
+
+| Integration | What the cards read |
+|---|---|
+| [Counter](https://www.home-assistant.io/integrations/counter/) | Wins of a player, raised by one at the end of a leg |
 
 ## Prerequisites
 
-- Home Assistant `2024.8.0` or newer.
+- Home Assistant 2024.8.0 or newer.
+- Nothing else is required. A counter per player is needed only to keep the wins.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -63,9 +82,15 @@ Or manually:
 
 ### Visual editor
 
-Both `custom:darts-card` and `custom:darts-mini-card` include a full visual editor. Lists (`players`, `leaderboard`) are configured in YAML only.
+Both cards have a visual editor. The options marked **YAML only** below are written in the code editor.
 
-### YAML example
+### Minimal
+
+```yaml
+type: custom:darts-card
+```
+
+### Full example
 
 ```yaml
 type: custom:darts-card
@@ -74,46 +99,75 @@ mode: "501"
 players:
   - Alex
   - Sam
+leaderboard:
+  - name: Alex
+    wins_entity: counter.darts_alex
+    avg: 54.2
+  - name: Sam
+    wins_entity: counter.darts_sam
+    avg: 47.8
 ```
 
-### Options
+### Options reference
 
-| Option | Type | Default | Editor | Description |
-|---|---|---|---|---|
-| `title` | string | Auto | both | Custom header title |
-| `layout` | string | `board` | both | Card layout: `board`, `cricket` or `leaderboard` |
-| `mode` | string | `501` | both | Game mode: `301`, `501` or `cricket` |
-| `illustration` | boolean | `true` | both | Show the 90 px illustrated header |
-| `illustration_theme` | string | `auto` | both | `auto` (follows HA theme), `day` or `night` |
-| `zoom` | boolean | `true` | mini | Show the detail button on `custom:darts-mini-card` |
-| `players` | list | `["Alex", "Sam"]` | YAML only | Player names |
-| `leaderboard` | list | — | YAML only | Initial leaderboard entries |
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `title` | both | `Darts` | Title of the card |
+| `layout` | both | `board` | `board`, `cricket` or `leaderboard` |
+| `mode` | both | `501` | `301`, `501` or `cricket`; always `cricket` with the `cricket` layout |
+| `players` | both | `Alex`, `Sam` | **YAML only.** Names of the players |
+| `leaderboard` | both | the match under way | **YAML only.** The leaderboard (see below) |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
+
+### Keys of a player (`leaderboard`)
+
+| Key | Default | Description |
+|---|---|---|
+| `name` | — | Name, the same as in `players` for the wins to be counted |
+| `wins_entity` | — | The counter of the wins |
+| `wins` | — | Wins written by hand, without a counter |
+| `avg` | — | Three-dart average, written by hand |
 
 ## Screenshots
 
+### Darts
+
 | Light | Dark |
 |---|---|
-| <img src="screenshots/board.png" alt="Board layout (light)" width="380"> | <img src="screenshots/board-dark.png" alt="Board layout (dark)" width="380"> |
-| <img src="screenshots/cricket.png" alt="Cricket layout (light)" width="380"> | <img src="screenshots/cricket-dark.png" alt="Cricket layout (dark)" width="380"> |
-| <img src="screenshots/leaderboard.png" alt="Leaderboard layout (light)" width="380"> | <img src="screenshots/leaderboard-dark.png" alt="Leaderboard layout (dark)" width="380"> |
-| <img src="screenshots/mini.png" alt="Mini card (light)" width="380"> | <img src="screenshots/mini-dark.png" alt="Mini card (dark)" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/board.png" alt="Darts, dartboard, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/board-dark.png" alt="Darts, dartboard, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/cricket.png" alt="Darts, cricket, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/cricket-dark.png" alt="Darts, cricket, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/leaderboard.png" alt="Darts, leaderboard, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/leaderboard-dark.png" alt="Darts, leaderboard, dark" width="380"> |
+
+### Darts Mini
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/mini.png" alt="Darts Mini, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/mini-dark.png" alt="Darts Mini, dark" width="380"> |
 
 ## How it works
 
-Tap any ring on the interactive SVG dartboard to record each dart, rotate turns every 3 darts, compute 3-dart averages and track leg wins.
+A leg of 301 or 501 ends on exactly 0, with any dart (no double needed). In Cricket, a number is closed after three marks and scores as long as another player has not closed it. The match is kept per screen and per configuration: two tablets play two matches.
+
+The card is redrawn only when something it shows has changed: the other updates of Home Assistant cost nothing, and the page never scrolls by itself.
 
 ## Development
 
 ```bash
-npm install
+npm ci
+npm run build
 npm run check
 npm test
 ```
 
+The screenshots are rendered by the **Screenshots** workflow (`npm run screenshots`): do not commit them by hand.
+
 ### Releasing
 
-1. Update the version in `package.json`, run `npm install` and add `## X.Y.Z - YYYY-MM-DD` to `CHANGELOG.md`.
-2. Merge the bump PR into `main` and run **Release** manually.
+1. Bump `version` in `package.json` and run `npm install` for `package-lock.json`
+2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-darts-card/blob/main/CHANGELOG.md)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 
 ## Translations
 
