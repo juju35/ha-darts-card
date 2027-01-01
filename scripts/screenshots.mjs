@@ -2,7 +2,36 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
-const MOCK_CFG = { mode: "501", players: ["Alex", "Sam"] };
+// The example of the README, with the states of its entities.
+const MOCK_CFG = {
+  "mode": "501",
+  "players": [
+    "Alex",
+    "Sam"
+  ],
+  "leaderboard": [
+    {
+      "name": "Alex",
+      "wins_entity": "counter.darts_alex",
+      "avg": 54.2
+    },
+    {
+      "name": "Sam",
+      "wins_entity": "counter.darts_sam",
+      "avg": 47.8
+    }
+  ]
+};
+const MOCK_STATES = {
+  "counter.darts_alex": {
+    "state": "12",
+    "attributes": {}
+  },
+  "counter.darts_sam": {
+    "state": "9",
+    "attributes": {}
+  }
+};
 
 mkdirSync("screenshots", { recursive: true });
 const browser = await chromium.launch({
@@ -26,6 +55,8 @@ try {
     });
   });
 
+  // The captures do not follow the calendar.
+  await page.clock.setFixedTime(new Date("2027-01-02T10:00:00"));
   await page.goto("https://darts.test/");
   await page.evaluate(() => {
     customElements.define(
@@ -50,14 +81,19 @@ try {
   for (const [name, tag, config] of shots) {
     for (const dark of [false, true]) {
       await page.evaluate(
-        async ({ tag, config, dark }) => {
+        async ({ tag, config, dark, states }) => {
           document.body.style.setProperty("--bg", dark ? "#11151b" : "#eef1f5");
           document.body.style.setProperty("--card-background-color", dark ? "#1c2128" : "#ffffff");
           document.body.style.setProperty("--primary-text-color", dark ? "#e6ebf2" : "#1c222b");
           document.body.style.setProperty("--secondary-text-color", dark ? "#9aa6b5" : "#5a6577");
           const el = document.createElement(tag);
           el.setConfig(config);
-          el.hass = { language: "en", states: {}, themes: { darkMode: dark } };
+          const hass = {
+            language: "en",
+            states,
+            themes: { darkMode: dark },
+          };
+          el.hass = hass;
           document.getElementById("root").replaceChildren(el);
           await new Promise((r) => setTimeout(r, 80));
           const freeze = (root) => {
@@ -69,7 +105,7 @@ try {
           };
           freeze(document);
         },
-        { tag, config, dark },
+        { tag, config, dark, states: MOCK_STATES },
       );
 
       const out = `screenshots/${name}${dark ? "-dark" : ""}.png`;
