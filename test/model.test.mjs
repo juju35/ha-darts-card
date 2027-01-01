@@ -25,3 +25,11 @@ test("Cricket marks and normalizeConfig defaults", () => {
   assert.equal(cfg.layout, "board");
   assert.equal(cfg.mode, "501");
 });
+
+test("a bust gives back the score of the start of the turn", () => {
+  const m = createMatch(["Alex", "Sam"], "301");
+  for (const [s, x] of [[20, 3], [20, 3], [20, 3], [0, 1], [0, 1], [0, 1], [20, 3], [20, 3], [20, 1]]) applyDart(m, s, x);
+  assert.equal(m.players[0].score, 121);
+  assert.equal(m.turn, 1);
+  assert.equal(normalizeConfig({ layout: "cricket" }).mode, "cricket");
+});
