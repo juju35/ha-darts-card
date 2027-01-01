@@ -29,6 +29,8 @@ Lovelace card to score 301, 501 or Cricket on a dartboard and keep a household l
 - **The match survives a reload**: it is kept in the browser of the screen it is played on
 - **A bust gives the score back** and hands the turn over
 - **Wins counted by themselves** in counters of Home Assistant
+- **A dart taken back** with the Undo button, up to the last 12
+- **Played with the keyboard** too: the arrows aim, Enter throws
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others
@@ -148,7 +150,7 @@ leaderboard:
 
 ## How it works
 
-A leg of 301 or 501 ends on exactly 0, with any dart (no double needed). In Cricket, a number is closed after three marks and scores as long as another player has not closed it. The match is kept per screen and per configuration: two tablets play two matches.
+A leg of 301 or 501 ends on exactly 0, with any dart (no double needed). In Cricket, a number is closed after three marks and scores as long as another player has not closed it. The match is kept per screen and per configuration: two cards with the same players follow the same match, two tablets play two matches.
 
 The card is redrawn only when something it shows has changed: the other updates of Home Assistant cost nothing, and the page never scrolls by itself.
 

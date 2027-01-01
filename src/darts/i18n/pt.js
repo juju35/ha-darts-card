@@ -2,6 +2,7 @@ export default {
   card_title: "Dardos",
   miss: "Falha",
   new_leg: "Nova partida",
+  undo: "Desfazer",
   avg: "méd.",
   wins: "vitórias",
   winner: "Vencedor",

@@ -2,6 +2,7 @@ export default {
   card_title: "Дартс",
   miss: "Мимо",
   new_leg: "Новый лег",
+  undo: "Отменить",
   avg: "сред.",
   wins: "побед",
   winner: "Победитель",

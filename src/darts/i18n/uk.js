@@ -2,6 +2,7 @@ export default {
   card_title: "Дартс",
   miss: "Промах",
   new_leg: "Новий лег",
+  undo: "Скасувати",
   avg: "серед.",
   wins: "перемог",
   winner: "Переможець",

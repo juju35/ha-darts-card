@@ -2,6 +2,7 @@ export default {
   card_title: "Šautriņas",
   miss: "Garām",
   new_leg: "Jauns sets",
+  undo: "Atsaukt",
   avg: "vid.",
   wins: "uzvaras",
   winner: "Uzvarētājs",

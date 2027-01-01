@@ -2,6 +2,7 @@ export default {
   card_title: "Darts",
   miss: "Miss",
   new_leg: "New leg",
+  undo: "Undo",
   avg: "avg",
   wins: "wins",
   winner: "Winner",

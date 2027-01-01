@@ -2,6 +2,7 @@ export default {
   card_title: "Darts",
   miss: "Ratat",
   new_leg: "Manșă nouă",
+  undo: "Anulează",
   avg: "med.",
   wins: "victorii",
   winner: "Câștigător",

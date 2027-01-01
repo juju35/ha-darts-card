@@ -2,6 +2,7 @@ export default {
   card_title: "Lotki",
   miss: "Pudło",
   new_leg: "Nowy leg",
+  undo: "Cofnij",
   avg: "śr.",
   wins: "wygrane",
   winner: "Zwycięzca",

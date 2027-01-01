@@ -28,8 +28,33 @@ export function createMatch(players = ["Alex", "Sam"], mode = "501") {
   };
 }
 
+// A match kept in the browser, or null when it is not one: another version of the card, or a damaged copy.
+export function readMatch(kept, players) {
+  const count = (v) => Number.isInteger(v) && v >= 0;
+  const sound = (m) =>
+    MODES.has(m?.mode) &&
+    Array.isArray(m.players) &&
+    m.players.length === players.length &&
+    m.players.every((p, i) => p?.name === players[i] && count(p.score) && count(p.darts) && count(p.pointsScored) && p.marks && typeof p.marks === "object") &&
+    count(m.turn) &&
+    m.turn < players.length &&
+    Array.isArray(m.turnDarts);
+  return sound(kept) ? { ...structuredClone(kept), past: Array.isArray(kept.past) ? kept.past.filter(sound) : [] } : null;
+}
+
+const UNDO = 12;
+
+// Back to what the match was before the last dart.
+export function undoDart(match) {
+  const past = match.past ?? [];
+  const before = past.pop();
+  return before ? Object.assign(match, before, { past }) : match;
+}
+
 export function applyDart(match, sector, mult = 1) {
   if (match.winner) return match;
+  const { past = [], ...now } = match;
+  match.past = [...past, structuredClone(now)].slice(-UNDO);
   const p = match.players[match.turn];
   const pts = scoreHit(sector, mult);
   const label = sector === 0 ? "0" : sector === 25 ? (mult === 2 ? "DB" : "B") : `${mult === 3 ? "T" : mult === 2 ? "D" : ""}${sector}`;

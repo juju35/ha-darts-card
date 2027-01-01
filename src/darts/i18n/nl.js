@@ -2,6 +2,7 @@ export default {
   card_title: "Darten",
   miss: "Mis",
   new_leg: "Nieuwe leg",
+  undo: "Ongedaan maken",
   avg: "gem.",
   wins: "zeges",
   winner: "Winnaar",

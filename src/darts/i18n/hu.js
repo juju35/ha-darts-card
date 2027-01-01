@@ -2,6 +2,7 @@ export default {
   card_title: "Darts",
   miss: "Mellé",
   new_leg: "Új menet",
+  undo: "Visszavonás",
   avg: "átl.",
   wins: "győzelem",
   winner: "Győztes",

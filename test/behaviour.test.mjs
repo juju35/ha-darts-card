@@ -244,3 +244,99 @@ test("a click elsewhere folds the mini card, and what was clicked stays under th
     await page.close();
   }
 });
+
+test("a list clicked elsewhere keeps its own place when the card folds", { skip }, async () => {
+  const page = await open();
+  const out = await page.evaluate(
+    async ({ CONFIG, STATES }) => {
+      const root = document.getElementById("root");
+      const mini = document.createElement("darts-mini-card");
+      mini.setConfig(CONFIG);
+      mini.hass = makeHass(STATES);
+      const list = document.createElement("div");
+      list.style.cssText = "height:200px;overflow:auto;margin-bottom:3000px";
+      list.innerHTML = '<div style="height:600px"></div><button style="height:40px">x</button><div style="height:600px"></div>';
+      root.append(mini, list);
+      await frames2();
+      mini.shadowRoot.querySelector(".zoom").click();
+      list.scrollTop = 560;
+      await frames2();
+      const at = list.scrollTop;
+      list.querySelector("button").click();
+      await frames2();
+      return { open: mini.open, moved: list.scrollTop - at };
+    },
+    { CONFIG, STATES },
+  );
+  assert.deepEqual(out, { open: false, moved: 0 });
+  await page.close();
+});
+
+test("a change of the body leaves the scene alone", { skip }, async () => {
+  const page = await open();
+  const kept = await page.evaluate(
+    async ({ CONFIG, STATES }) => {
+      const el = document.createElement("darts-card");
+      el.setConfig(CONFIG);
+      el.hass = makeHass(STATES);
+      document.getElementById("root").append(el);
+      await frames2();
+      const scene = el.shadowRoot.querySelector(".scene");
+      el._fill(el._content.className, { ...el._content, body: "<p>other</p>" });
+      return Boolean(scene) && scene === el.shadowRoot.querySelector(".scene") && el.shadowRoot.querySelector("p").textContent === "other";
+    },
+    { CONFIG, STATES },
+  );
+  assert.equal(kept, true);
+  await page.close();
+});
+
+test("two cards of one match play together, a dart is taken back, and a damaged copy is left out", { skip }, async () => {
+  const page = await open();
+  const out = await page.evaluate(async () => {
+    // about:blank has no storage.
+    const kept = new Map();
+    Object.defineProperty(window, "localStorage", { value: { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) } });
+    kept.set('darts-card:501:["A","B"]', JSON.stringify({ players: [{}, {}] }));
+    const make = () => {
+      const el = document.createElement("darts-card");
+      el.setConfig({ players: ["A", "B"], leaderboard: [{ name: "A", wins_entity: "counter.a" }] });
+      el.hass = makeHass({ "counter.a": { state: "1", attributes: {} } });
+      document.getElementById("root").append(el);
+      return el;
+    };
+    const [one, two] = [make(), make()];
+    const hit = (el) => el.shadowRoot.querySelector('[data-sector="20"][data-mult="3"]').dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true }));
+    hit(one);
+    hit(two);
+    const together = [one, two].map((el) => el._match.players[0].score);
+    two.shadowRoot.querySelector("[data-undo]").click();
+    const back = [one, two].map((el) => el._match.players[0].score);
+    // A win taken back is taken off its counter.
+    one._match.players[0].score = 60;
+    hit(one);
+    one.shadowRoot.querySelector("[data-undo]").click();
+    return { together, back, counted: window.calls.map((c) => c[1]), again: one._match.players[0].score };
+  });
+  assert.deepEqual(out, { together: [381, 381], back: [441, 441], counted: ["increment", "decrement"], again: 60 });
+  await page.close();
+});
+
+test("the board is played with the keyboard", { skip }, async () => {
+  const page = await open();
+  await page.evaluate(async () => {
+    const el = document.createElement("darts-card");
+    el.setConfig({ players: ["A", "B"] });
+    el.hass = makeHass({});
+    document.getElementById("root").append(el);
+    await frames2();
+    el.shadowRoot.querySelector('.seg[tabindex="0"]').focus();
+  });
+  for (const key of ["Enter", "ArrowRight", "ArrowDown", "ArrowDown", "ArrowDown", "Enter"]) await page.keyboard.press(key);
+  const out = await page.evaluate(() => {
+    const el = document.querySelector("darts-card");
+    return { darts: el._match.turnDarts, stops: el.shadowRoot.querySelectorAll('.seg[tabindex="0"]').length, focus: el.shadowRoot.activeElement?.dataset.sector };
+  });
+  assert.deepEqual(out, { darts: ["T20", "DB"], stops: 1, focus: "25" });
+  await page.close();
+});

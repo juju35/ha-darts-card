@@ -2,6 +2,7 @@ export default {
   card_title: "Freccette",
   miss: "Mancato",
   new_leg: "Nuova manche",
+  undo: "Annulla",
   avg: "med.",
   wins: "vittorie",
   winner: "Vincitore",

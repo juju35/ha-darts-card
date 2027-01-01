@@ -2,6 +2,7 @@ export default {
   card_title: "Fléchettes",
   miss: "Manqué",
   new_leg: "Nouvelle manche",
+  undo: "Annuler",
   avg: "moy.",
   wins: "victoires",
   winner: "Gagnant",

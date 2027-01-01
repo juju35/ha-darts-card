@@ -2,6 +2,7 @@ export default {
   card_title: "Dart",
   miss: "Daneben",
   new_leg: "Neues Leg",
+  undo: "Rückgängig",
   avg: "Schnitt",
   wins: "Siege",
   winner: "Sieger",

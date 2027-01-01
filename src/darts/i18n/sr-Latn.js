@@ -2,6 +2,7 @@ export default {
   card_title: "Pikado",
   miss: "Promašaj",
   new_leg: "Nova partija",
+  undo: "Opozovi",
   avg: "pros.",
   wins: "pobede",
   winner: "Pobednik",

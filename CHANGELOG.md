@@ -8,4 +8,5 @@
 - **The match survives a reload**: it is kept in the browser of the screen it is played on.
 - **A bust gives the score back** and hands the turn over.
 - **Wins counted by themselves** in counters of Home Assistant.
+- **A dart taken back** with the Undo button, and the board played with the keyboard.
 - **Visual editor** for both cards, light and dark themes, 22 languages.

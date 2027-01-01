@@ -2,6 +2,7 @@ export default {
   card_title: "Βελάκια",
   miss: "Άστοχο",
   new_leg: "Νέος γύρος",
+  undo: "Αναίρεση",
   avg: "μ.ό.",
   wins: "νίκες",
   winner: "Νικητής",

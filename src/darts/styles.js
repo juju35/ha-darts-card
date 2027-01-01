@@ -72,6 +72,7 @@ ha-card { display: block; overflow: hidden; position: relative; container: dtcar
 .board-svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; cursor: pointer; }
 .seg { cursor: pointer; }
 .seg:hover { opacity: 0.82; }
+.seg:focus-visible { outline: none; stroke: #ffffff; stroke-width: 2.5; }
 .score-big { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .kv { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); padding: 2px 0; }
 .kv strong { color: var(--ink); }

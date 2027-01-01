@@ -2,6 +2,7 @@ export default {
   card_title: "Šípky",
   miss: "Mimo",
   new_leg: "Nový leg",
+  undo: "Späť",
   avg: "priem.",
   wins: "výhier",
   winner: "Víťaz",
