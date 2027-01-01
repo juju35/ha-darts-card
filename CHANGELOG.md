@@ -3,6 +3,9 @@
 ## 1.0.0 - 2026-12-31
 
 ### Features
-- **Darts card (`custom:darts-card`) and mini card (`custom:darts-mini-card`)**: interactive SVG dartboard for 301, 501 and Cricket scoring with a household leaderboard.
-- **Three selectable layouts (`layout`)**: `board`, `cricket` and `leaderboard` with matching 90 px day/night illustrated headers.
-- **Visual editor and 22 languages**: English bundled, 21 languages split on demand.
+- **Darts card (`custom:darts-card`)** with three layouts: dartboard (`board`), cricket (`cricket`), leaderboard (`leaderboard`).
+- **Darts Mini card (`custom:darts-mini-card`)**: the illustrated header alone, and a button that unfolds the full card.
+- **The match survives a reload**: it is kept in the browser of the screen it is played on.
+- **A bust gives the score back** and hands the turn over.
+- **Wins counted by themselves** in counters of Home Assistant.
+- **Visual editor** for both cards, light and dark themes, 22 languages.

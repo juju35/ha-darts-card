@@ -1,18 +1,8 @@
+import { CardBase, esc } from "./base.js";
+import { keepSaved, loadSaved } from "./saved.js";
 import { DT_ICONS, dartsScene, svgPath, zoomButton } from "./scene.js";
 import { DT_CSS } from "./styles.js";
 import { applyDart, CRICKET_TARGETS, createMatch, DART_SECTORS, normalizeConfig, threeDartAvg } from "./model.js";
-import { STRINGS } from "./i18n/strings.js";
-
-export const dtWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
-
-const esc = (v) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-
-let uidSeq = 0;
 
 function polar(cx, cy, r, deg) {
   const rad = ((deg - 90) * Math.PI) / 180;
@@ -27,7 +17,10 @@ function ringArc(cx, cy, r1, r2, a1, a2) {
   return `M${x1.toFixed(1)},${y1.toFixed(1)} A${r2},${r2} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)} A${r1},${r1} 0 0,0 ${x4.toFixed(1)},${y4.toFixed(1)} Z`;
 }
 
-export class DartsCard extends HTMLElement {
+export class DartsCard extends CardBase {
+  static prefix = "dt";
+  static css = DT_CSS;
+
   static getStubConfig() {
     return { layout: "board", mode: "501", players: ["Alex", "Sam"] };
   }
@@ -36,97 +29,42 @@ export class DartsCard extends HTMLElement {
     return document.createElement("darts-card-editor");
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._uid = `dt${++uidSeq}`;
-    this._content = null;
-    this._hassSig = null;
-    this._match = null;
-    this._wins = {};
-    this.open = false;
+  _normalize(config) {
+    return normalizeConfig(config);
   }
 
-  setConfig(config) {
-    this._config = normalizeConfig(config);
-    this._match = createMatch(this._config.players, this._config.mode);
-    this._content = null;
-    if (this._config.zoom === false) this.open = false;
+  // The match under way comes back after a reload.
+  _configured() {
+    const { mode, players } = this._config;
+    this._key = `darts-card:${mode}:${JSON.stringify(players)}`;
+    const kept = loadSaved(this._key);
+    this._match = Array.isArray(kept?.players) && kept.players.length === players.length ? kept : createMatch(players, mode);
+  }
+
+  _watched() {
+    return this._config.leaderboard.map((e) => e.wins_entity).filter(Boolean);
+  }
+
+  _newMatch(mode) {
+    this._match = createMatch(this._config.players, mode);
+    keepSaved(this._key, this._match);
     this._render();
   }
 
-  set hass(hass) {
-    this._hass = hass;
-    if (!this._config) return;
-    const sig = [hass?.language, Boolean(hass?.themes?.darkMode)];
-    if (this._hassSig && sig.every((v, i) => v === this._hassSig[i])) return;
-    this._hassSig = sig;
+  _act(target) {
+    const mode = target.closest("[data-mode]")?.dataset.mode;
+    if (mode || target.closest("[data-reset]")) return this._newMatch(mode || this._match.mode);
+    const hit = target.closest("[data-sector]");
+    if (!hit || this._match.winner) return;
+    applyDart(this._match, Number(hit.dataset.sector), Number(hit.dataset.mult || 1));
+    keepSaved(this._key, this._match);
+    const counter = this._match.winner && this._config.leaderboard.find((e) => e.name === this._match.winner)?.wins_entity;
+    if (counter) this._hass.callService(counter.split(".")[0], "increment", {}, { entity_id: counter });
     this._render();
-  }
-
-  get hass() {
-    return this._hass;
   }
 
   getCardSize() {
     return this.mini && !this.open ? 2 : 6;
-  }
-
-  connectedCallback() {
-    this._render();
-  }
-
-  disconnectedCallback() {
-  }
-
-  _fill(className, html) {
-    const content = `${className}\n${html}`;
-    if (content === this._content) return false;
-    this._content = content;
-    let card = this.shadowRoot.querySelector("ha-card");
-    if (!card) {
-      this.shadowRoot.innerHTML = `<style>${DT_CSS}</style><ha-card class="${className}">${html}</ha-card>`;
-      card = this.shadowRoot.querySelector("ha-card");
-      card.addEventListener("click", (ev) => this._onClick(ev));
-      return true;
-    }
-    card.className = className;
-    card.innerHTML = html;
-    return true;
-  }
-
-  _onClick(ev) {
-    const zoom = ev.target.closest(".zoom");
-    if (zoom) {
-      ev.stopPropagation();
-      this.open = !this.open;
-      this._render();
-      if (ev.detail === 0) this.shadowRoot.querySelector(".zoom")?.focus({ preventScroll: true });
-      return;
-    }
-    const modeBtn = ev.target.closest("[data-mode]");
-    if (modeBtn) {
-      this._match = createMatch(this._config.players, modeBtn.dataset.mode);
-      this._render();
-      return;
-    }
-    if (ev.target.closest("[data-reset]")) {
-      this._match = createMatch(this._config.players, this._match.mode);
-      this._render();
-      return;
-    }
-    const hit = ev.target.closest("[data-sector]");
-    if (hit) {
-      const s = Number(hit.dataset.sector);
-      const m = Number(hit.dataset.mult || 1);
-      applyDart(this._match, s, m);
-      if (this._match.winner) this._wins[this._match.winner] = (this._wins[this._match.winner] || 0) + 1;
-      this._render();
-    }
-  }
-
-  _t(key) {
-    return dtWords(this._hass)[key] ?? STRINGS.en[key] ?? key;
   }
 
   _boardSvg() {
@@ -141,7 +79,7 @@ export class DartsCard extends HTMLElement {
         <path class="seg" data-sector="${sec}" data-mult="1" d="${ringArc(110, 110, 16, 48, a1, a2)}" fill="${even ? "#18181b" : "#f5f0e1"}"/>
         <text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">${sec}</text>`;
     }).join("");
-    return `<svg class="board-svg" viewBox="0 0 220 220" role="img" aria-label="Dartboard">
+    return `<svg class="board-svg" viewBox="0 0 220 220" role="img" aria-label="${esc(this._t("layout_board"))}">
       <circle cx="110" cy="110" r="106" fill="#18181b"/>
       ${segs}
       <circle class="seg" data-sector="25" data-mult="1" cx="110" cy="110" r="15" fill="#15803d"/>
@@ -149,10 +87,14 @@ export class DartsCard extends HTMLElement {
     </svg>`;
   }
 
+  _button(data, label) {
+    return `<button type="button" ${data}>${esc(this._t(label))}</button>`;
+  }
+
   _boardBody(m) {
     const controls = `<div class="modes">
-      <div style="display:flex;gap:6px">${["301", "501", "cricket"].map((md) => `<button type="button" data-mode="${md}" aria-pressed="${m.mode === md}">${md === "cricket" ? "Cricket" : md}</button>`).join("")}</div>
-      <div style="display:flex;gap:6px"><button type="button" data-sector="0" data-mult="1">${esc(this._t("miss"))}</button><button type="button" data-reset="1">${esc(this._t("new_leg"))}</button></div>
+      <div class="btn-row">${["301", "501", "cricket"].map((md) => `<button type="button" data-mode="${md}" aria-pressed="${m.mode === md}">${md === "cricket" ? "Cricket" : md}</button>`).join("")}</div>
+      <div class="btn-row">${this._button('data-sector="0" data-mult="1"', "miss")}${this._button('data-reset="1"', "new_leg")}</div>
     </div>`;
     const players = `<div class="grid">${m.players
       .map(
@@ -166,19 +108,24 @@ export class DartsCard extends HTMLElement {
   }
 
   _cricketBody(m) {
+    const cols = ` style="grid-template-columns:44px repeat(${m.players.length}, minmax(0, 1fr))"`;
     const mark = (n) => (n >= 3 ? "⊗" : n === 2 ? "X" : n === 1 ? "/" : "·");
     const rows = CRICKET_TARGETS.map(
-      (t) => `<div class="ck-row"><strong>${t === 25 ? "Bull" : t}</strong>${m.players.slice(0, 2).map((p) => `<span>${mark(p.marks[t] || 0)}</span>`).join("")}</div>`,
+      (t) => `<div class="ck-row"${cols}><strong>${t === 25 ? "Bull" : t}</strong>${m.players.map((p) => `<span>${mark(p.marks[t] || 0)}</span>`).join("")}</div>`,
     ).join("");
-    return `<div class="tile"><div class="ck-row"><span></span>${m.players.slice(0, 2).map((p) => `<strong>${esc(p.name)} (${p.score})</strong>`).join("")}</div>${rows}</div>`;
+    const controls = `<div class="btn-row">${this._button('data-sector="0" data-mult="1"', "miss")}${this._button('data-reset="1"', "new_leg")}</div>`;
+    return `<div class="tile"><div class="ck-row"${cols}><span></span>${m.players.map((p) => `<strong>${esc(p.name)} (${p.score})</strong>`).join("")}</div>${rows}</div>${controls}${this._boardSvg()}`;
   }
 
   _leaderboardBody(cfg, m) {
-    const entries = cfg.leaderboard.length
-      ? cfg.leaderboard
-      : m.players.map((p) => ({ name: p.name, wins: this._wins[p.name] || 0, avg: threeDartAvg(p) }));
+    const entries = cfg.leaderboard.length ? cfg.leaderboard : m.players.map((p) => ({ name: p.name, avg: threeDartAvg(p) }));
+    const wins = (e) => {
+      const n = Number(e.wins_entity ? this._hass?.states?.[e.wins_entity]?.state : (e.wins ?? Number.NaN));
+      return Number.isFinite(n) ? `${n} ${this._t("wins")}` : "";
+    };
+    const avg = (e) => (e.avg == null ? "" : `${e.avg} ${this._t("avg")}`);
     return `<div class="tile">${entries
-      .map((e) => `<div class="kv"><strong>${esc(e.name)}</strong><span>${e.wins} ${esc(this._t("wins"))} · ${e.avg} ${esc(this._t("avg"))}</span></div>`)
+      .map((e) => `<div class="kv"><strong>${esc(e.name)}</strong><span>${esc([wins(e), avg(e)].filter(Boolean).join(" · ") || "—")}</span></div>`)
       .join("")}</div>`;
   }
 
@@ -188,11 +135,11 @@ export class DartsCard extends HTMLElement {
     const hass = this._hass || { language: "en", states: {}, themes: { darkMode: false } };
     const dark = Boolean(hass.themes?.darkMode);
     const night = cfg.illustration_theme === "auto" ? dark : cfg.illustration_theme === "night";
-    const m = this._match || createMatch(cfg.players, cfg.mode);
+    const m = this._match;
 
     const activeP = m.players[m.turn];
     const title = cfg.title || this._t("card_title");
-    const sub = m.winner ? `${esc(this._t("winner"))}: ${m.winner}` : `${activeP.name} · ${m.turnDarts.join(" · ") || "—"}`;
+    const sub = m.winner ? `${this._t("winner")}: ${m.winner}` : `${activeP.name} · ${m.turnDarts.join(" · ") || "—"}`;
     const pillTxt = m.mode === "cricket" ? "Cricket" : m.mode;
 
     const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}">

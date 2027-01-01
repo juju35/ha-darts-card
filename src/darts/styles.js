@@ -59,6 +59,7 @@ ha-card { display: block; overflow: hidden; position: relative; container: dtcar
 .zoom:focus-visible, button:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
 
 .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .modes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tile {

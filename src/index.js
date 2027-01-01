@@ -1,5 +1,7 @@
 import "./card-picker.js";
 import "./darts/i18n/strings.js";
+import "./darts/base.js";
+import "./darts/saved.js";
 import "./darts/model.js";
 import "./darts/styles.js";
 import "./darts/scene.js";

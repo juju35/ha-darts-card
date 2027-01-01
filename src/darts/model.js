@@ -48,6 +48,7 @@ export function applyDart(match, sector, mult = 1) {
       if (allClosed && topScore) match.winner = p.name;
     }
   } else {
+    if (!match.turnDarts.length) match.turnStart = { score: p.score, pointsScored: p.pointsScored };
     const nextScore = p.score - pts;
     if (nextScore === 0) {
       p.score = 0;
@@ -56,14 +57,20 @@ export function applyDart(match, sector, mult = 1) {
     } else if (nextScore > 0) {
       p.score = nextScore;
       p.pointsScored += pts;
+    } else {
+      // Bust: the turn is over, and its points are taken back.
+      Object.assign(p, match.turnStart);
+      return nextTurn(match);
     }
   }
 
   match.turnDarts.push(label);
-  if (!match.winner && match.turnDarts.length >= 3) {
-    match.turnDarts = [];
-    match.turn = (match.turn + 1) % match.players.length;
-  }
+  return !match.winner && match.turnDarts.length >= 3 ? nextTurn(match) : match;
+}
+
+function nextTurn(match) {
+  match.turnDarts = [];
+  match.turn = (match.turn + 1) % match.players.length;
   return match;
 }
 
@@ -73,15 +80,17 @@ export function threeDartAvg(player) {
 }
 
 export function normalizeConfig(config = {}) {
-  const players = Array.isArray(config.players) && config.players.length ? config.players : ["Alex", "Sam"];
+  const players = Array.isArray(config.players) && config.players.length ? config.players.map(String) : ["Alex", "Sam"];
+  const layout = LAYOUTS.has(config.layout) ? config.layout : "board";
   return {
-    layout: LAYOUTS.has(config.layout) ? config.layout : "board",
-    mode: MODES.has(String(config.mode)) ? String(config.mode) : "501",
+    layout,
+    // The marks of cricket are those of a game of cricket.
+    mode: layout === "cricket" ? "cricket" : MODES.has(String(config.mode)) ? String(config.mode) : "501",
     illustration: config.illustration !== false,
     illustration_theme: config.illustration_theme === "day" || config.illustration_theme === "night" ? config.illustration_theme : "auto",
     zoom: config.zoom !== false,
     title: config.title || "",
     players,
-    leaderboard: Array.isArray(config.leaderboard) ? config.leaderboard : [],
+    leaderboard: Array.isArray(config.leaderboard) ? config.leaderboard.filter((e) => e && typeof e === "object") : [],
   };
 }
