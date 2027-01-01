@@ -20,7 +20,7 @@ export function dartsScene({ layout, night, uid }) {
   const wood = night ? "#46311f" : "#9c6d3e";
 
   if (layout === "cricket") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(345,16)">
         <rect width="84" height="58" rx="3" fill="#1e293b" stroke="#7c5432" stroke-width="2.5"/>
@@ -36,7 +36,7 @@ export function dartsScene({ layout, night, uid }) {
   }
 
   if (layout === "leaderboard") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(360,22)">
         <rect x="0" y="26" width="28" height="34" fill="#94a3b8"/>
@@ -48,7 +48,7 @@ export function dartsScene({ layout, night, uid }) {
     </svg>`;
   }
 
-  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs>
       <pattern id="${id("wd")}" width="52" height="8" patternUnits="userSpaceOnUse">
         <rect width="52" height="8" fill="${wood}"/>
