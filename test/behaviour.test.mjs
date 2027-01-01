@@ -355,12 +355,12 @@ test("a dart thrown flies once: neither the theme nor the view opened again play
     for (const anim of running()) anim.finish();
     await window.frames2();
     const seen = [first];
-    el.hass = window.makeHass({}, true);
-    await window.frames2();
-    seen.push(running().length);
     const root = el.parentNode;
     el.remove();
     root.append(el);
+    await window.frames2();
+    seen.push(running().length);
+    el.hass = window.makeHass({}, true);
     await window.frames2();
     seen.push(running().length);
     return seen;
