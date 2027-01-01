@@ -11,6 +11,7 @@ export default {
   ed_title: "Název",
   ed_layout: "Rozložení",
   ed_mode: "Herní režim",
+  ed_animations: "Animace",
   ed_illustration: "Zobrazit ilustraci",
   ed_illustration_theme: "Motiv ilustrace",
   ed_zoom: "Tlačítko podrobností",

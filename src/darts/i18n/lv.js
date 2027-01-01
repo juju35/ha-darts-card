@@ -11,6 +11,7 @@ export default {
   ed_title: "Nosaukums",
   ed_layout: "Izkārtojums",
   ed_mode: "Spēles režīms",
+  ed_animations: "Animācijas",
   ed_illustration: "Rādīt ilustrāciju",
   ed_illustration_theme: "Ilustrācijas tēma",
   ed_zoom: "Detalizācijas poga",

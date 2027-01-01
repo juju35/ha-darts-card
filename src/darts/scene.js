@@ -42,7 +42,10 @@ const drawDarts = ({ night, slates, turn, thrown }) => {
     if (ring == null || label === "0") return "";
     const a = N20.indexOf(Number(sector)) * 0.314159 + (i - 1) * 0.07;
     const r = RINGS[ring || "S"] * 27.5;
-    return dart(424 + Math.sin(a) * r, 39 - Math.cos(a) * r, -26 + i * 7, "#2f6b9a", 0.62);
+    const x = round(424 + Math.sin(a) * r);
+    const y = round(39 - Math.cos(a) * r);
+    const body = dart(x, y, -26 + i * 7, "#2f6b9a", 0.62);
+    return i === thrown.length - 1 ? `<g class="last"><g class="stuck" style="transform-origin:${x}px ${y}px">${body}</g></g>` : body;
   }).join("");
   // What the players typed stays text, and « @ » is the mark of the card's id.
   const plain = (v) => esc(v).replaceAll("@", "&#64;");

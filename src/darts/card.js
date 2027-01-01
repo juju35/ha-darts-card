@@ -185,6 +185,16 @@ export class DartsCard extends CardBase {
       .join("")}</div>`;
   }
 
+  // Plays once what the class starts in the scene. The class goes at the end: left there, the animation would play again
+  // on a change of theme, or when the view is opened again.
+  _play(name) {
+    const scene = this.shadowRoot.querySelector(".scene");
+    if (!scene) return;
+    scene.classList.add(name);
+    const done = () => scene.classList.remove(name);
+    Promise.all(scene.getAnimations({ subtree: true }).map((anim) => anim.finished)).then(done, done);
+  }
+
   _render() {
     if (!this._config) return;
     const cfg = this._config;
@@ -216,5 +226,9 @@ export class DartsCard extends CardBase {
     }
 
     this._fill(dark ? "dark" : "", { look, art, head, body });
+    // The last dart flies in when it is thrown: not when the card opens, nor when a dart is taken back.
+    const thrown = m.turnDarts.length;
+    if (thrown > (this._thrown ?? thrown)) this._play("throwing");
+    this._thrown = thrown;
   }
 }

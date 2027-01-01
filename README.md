@@ -124,6 +124,7 @@ leaderboard:
 | `players` | both | `Alex`, `Sam` | **YAML only.** Names of the players |
 | `leaderboard` | both | the match under way | **YAML only.** The leaderboard (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | A dart just thrown flies to the board of the header and quivers, once. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 
@@ -137,6 +138,14 @@ leaderboard:
 | `avg` | — | Three-dart average, written by hand |
 
 ## Screenshots
+
+### Animations
+
+A dart just thrown flies to the board, once:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/dart.gif" alt="a dart just thrown flies to the board, once, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-darts-card/main/screenshots/dart-dark.gif" alt="a dart just thrown flies to the board, once, dark" width="380"> |
 
 ### Darts
 

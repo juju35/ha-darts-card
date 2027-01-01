@@ -97,4 +97,12 @@ button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent);
   .banner .scene { display: none; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* What moves in the header. « animations: false » stops it too (card-picker.js). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes dart-in { from { transform: translate(78px, -14px); opacity: 0; } 20% { opacity: 1; } to { transform: none; } }
+  @keyframes dart-stuck { 15% { transform: rotate(9deg); } 35% { transform: rotate(-7deg); } 55% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
+  .throwing .last { animation: dart-in .45s ease-in backwards; }
+  .throwing .stuck { animation: dart-stuck .75s linear .45s; }
+}
 `;

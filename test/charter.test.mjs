@@ -64,3 +64,10 @@ test("the ground bar keeps one plain colour: the veil behind the title stops abo
   const veil = mod.DT_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
   assert.match(veil, /inset: 0 0 8px;/);
 });
+
+test("the last dart is the one that can fly", () => {
+  const scene = (state) => dartsScene({ night: false, uid: "t1", ...state });
+  const state = { slates: [], turn: 0, thrown: ["T20", "5"] };
+  assert.equal(scene(state).split('class="last"').length - 1, 1);
+  assert.ok(!scene({ ...state, thrown: [] }).includes('class="last"'));
+});

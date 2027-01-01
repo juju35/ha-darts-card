@@ -11,6 +11,7 @@ export default {
   ed_title: "Cím",
   ed_layout: "Elrendezés",
   ed_mode: "Játékmód",
+  ed_animations: "Animációk",
   ed_illustration: "Illusztráció megjelenítése",
   ed_illustration_theme: "Illusztráció témája",
   ed_zoom: "Részletek gomb",
