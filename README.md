@@ -43,7 +43,7 @@ Lovelace card to score 301, 501 or Cricket on a dartboard and keep a household l
 ### Darts Mini
 
 - The same header, alone, 90 px high
-- A detail button that unfolds the full card, and folds it back
+- A detail button that unfolds the full card, and folds it back, as does a click anywhere else
 
 ## Supported integrations
 

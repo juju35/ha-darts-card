@@ -4,7 +4,7 @@
 
 ### Features
 - **Darts card (`custom:darts-card`)** with three layouts: dartboard (`board`), cricket (`cricket`), leaderboard (`leaderboard`).
-- **Darts Mini card (`custom:darts-mini-card`)**: the illustrated header alone, and a button that unfolds the full card.
+- **Darts Mini card (`custom:darts-mini-card`)**: the illustrated header alone, and a button that unfolds the full card; a click anywhere else folds it back.
 - **The match survives a reload**: it is kept in the browser of the screen it is played on.
 - **A bust gives the score back** and hands the turn over.
 - **Wins counted by themselves** in counters of Home Assistant.
