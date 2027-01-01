@@ -64,15 +64,18 @@ Lovelace card to score 301, 501 or Cricket on a dartboard and keep a household l
 
 ### Via the Marketplace (recommended)
 
+Click the button below to add the repository directly:
+
 <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-darts-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in Marketplace"></a>
 
 Then click **Install** and restart Home Assistant.
 
 Or manually:
-1. Open **Settings → Marketplace** in Home Assistant.
-2. Open the top-right menu → **Custom repositories**.
-3. Add `https://github.com/juju35/ha-darts-card` as **Dashboard** (`plugin`).
-4. Search for **Darts Card**, click **Install** and restart Home Assistant.
+
+1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
+2. Add `https://github.com/juju35/ha-darts-card` — Category: **Dashboard** (Lovelace)
+3. Open **Darts Card** and click **Install**
+4. Restart Home Assistant
 
 ### Manual
 
@@ -200,6 +203,8 @@ The card follows Home Assistant's language across 22 languages:
 | Slovenian | `sl` |
 | Latvian | `lv` |
 | Greek | `el` |
+
+Contributions for additional languages are welcome!
 
 ## License
 
