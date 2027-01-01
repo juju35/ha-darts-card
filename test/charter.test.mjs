@@ -65,9 +65,9 @@ test("the ground bar keeps one plain colour: the veil behind the title stops abo
   assert.match(veil, /inset: 0 0 8px;/);
 });
 
-test("a dart only flies when it has just been thrown", () => {
+test("the last dart is the one that can fly", () => {
   const scene = (state) => dartsScene({ night: false, uid: "t1", ...state });
   const state = { slates: [], turn: 0, thrown: ["T20", "5"] };
-  assert.equal(scene({ ...state, flying: true }).split('class="flying"').length - 1, 1);
-  assert.ok(!scene({ ...state, flying: false }).includes("flying"));
+  assert.equal(scene(state).split('class="last"').length - 1, 1);
+  assert.ok(!scene({ ...state, thrown: [] }).includes('class="last"'));
 });

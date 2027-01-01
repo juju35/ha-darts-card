@@ -102,7 +102,7 @@ button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent);
 @media (prefers-reduced-motion: no-preference) {
   @keyframes dart-in { from { transform: translate(78px, -14px); opacity: 0; } 20% { opacity: 1; } to { transform: none; } }
   @keyframes dart-stuck { 15% { transform: rotate(9deg); } 35% { transform: rotate(-7deg); } 55% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
-  .scene .flying { animation: dart-in .45s ease-in backwards; }
-  .scene .flying .stuck { animation: dart-stuck .75s linear .45s; }
+  .throwing .last { animation: dart-in .45s ease-in backwards; }
+  .throwing .stuck { animation: dart-stuck .75s linear .45s; }
 }
 `;

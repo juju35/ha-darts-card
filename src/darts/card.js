@@ -185,11 +185,14 @@ export class DartsCard extends CardBase {
       .join("")}</div>`;
   }
 
-  // The last dart flies in when it is thrown: not when the card opens, nor when a dart is taken back.
-  _flying(thrown) {
-    const key = thrown.join();
-    if (key !== this._landed?.key) this._landed = { key, count: thrown.length, flying: thrown.length > (this._landed?.count ?? thrown.length) };
-    return this._landed.flying;
+  // Plays once what the class starts in the scene. The class goes at the end: left there, the animation would play again
+  // on a change of theme, or when the view is opened again.
+  _play(name) {
+    const scene = this.shadowRoot.querySelector(".scene");
+    if (!scene) return;
+    scene.classList.add(name);
+    const done = () => scene.classList.remove(name);
+    Promise.all(scene.getAnimations({ subtree: true }).map((anim) => anim.finished)).then(done, done);
   }
 
   _render() {
@@ -206,7 +209,7 @@ export class DartsCard extends CardBase {
     const pillTxt = m.mode === "cricket" ? "Cricket" : m.mode;
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}`;
-    const art = cfg.illustration ? `${dartsScene({ night, uid: this._uid, ...slates(m), flying: this._flying(m.turnDarts) })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${dartsScene({ night, uid: this._uid, ...slates(m) })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(DT_ICONS.target)}</div>
         <div class="titles">
@@ -223,5 +226,9 @@ export class DartsCard extends CardBase {
     }
 
     this._fill(dark ? "dark" : "", { look, art, head, body });
+    // The last dart flies in when it is thrown: not when the card opens, nor when a dart is taken back.
+    const thrown = m.turnDarts.length;
+    if (thrown > (this._thrown ?? thrown)) this._play("throwing");
+    this._thrown = thrown;
   }
 }

@@ -340,3 +340,33 @@ test("the board is played with the keyboard", { skip }, async () => {
   assert.deepEqual(out, { darts: ["T20", "DB"], stops: 1, focus: "25" });
   await page.close();
 });
+
+test("a dart thrown flies once: neither the theme nor the view opened again plays it again", { skip }, async () => {
+  const page = await open();
+  const out = await page.evaluate(async () => {
+    const el = document.createElement("darts-card");
+    el.setConfig({ players: ["Alex", "Sam"] });
+    el.hass = window.makeHass({});
+    document.getElementById("root").append(el);
+    await window.frames2();
+    const running = () => el.shadowRoot.getAnimations({ subtree: true });
+    el.shadowRoot.querySelector('[data-sector="20"][data-mult="3"]').dispatchEvent(new MouseEvent("click", { bubbles: true, composed: true }));
+    const first = running().length;
+    for (const anim of running()) anim.finish();
+    await window.frames2();
+    const seen = [first];
+    el.hass = window.makeHass({}, true);
+    await window.frames2();
+    seen.push(running().length);
+    const root = el.parentNode;
+    el.remove();
+    root.append(el);
+    await window.frames2();
+    seen.push(running().length);
+    return seen;
+  });
+  assert.ok(out[0] > 0);
+  assert.deepEqual(out.slice(1), [0, 0]);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
