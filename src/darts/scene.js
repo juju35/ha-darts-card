@@ -18,7 +18,7 @@ export function zoomButton(open, t) {
 
 // The cabinet on the pub wall. `slates`: two players, their score in chalk and the ones they crossed out; `turn`: which
 // of them plays; `thrown`: the darts of the turn, where they landed.
-const drawDarts = ({ night, slates, turn, thrown }) => {
+const drawDarts = ({ night, slates, turn, thrown, flying }) => {
   srand(301);
   const wedge = (r0, r1, a0, a1, c) => { const p = (r, a) => `${round(Math.sin(a) * r)} ${round(-Math.cos(a) * r)}`; return shape(`M${p(r0, a0)}L${p(r1, a0)}A${r1} ${r1} 0 0 1 ${p(r1, a1)}L${p(r0, a1)}A${r0} ${r0} 0 0 0 ${p(r0, a0)}Z`, c); };
   const N20 = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
@@ -42,7 +42,10 @@ const drawDarts = ({ night, slates, turn, thrown }) => {
     if (ring == null || label === "0") return "";
     const a = N20.indexOf(Number(sector)) * 0.314159 + (i - 1) * 0.07;
     const r = RINGS[ring || "S"] * 27.5;
-    return dart(424 + Math.sin(a) * r, 39 - Math.cos(a) * r, -26 + i * 7, "#2f6b9a", 0.62);
+    const x = round(424 + Math.sin(a) * r);
+    const y = round(39 - Math.cos(a) * r);
+    const body = dart(x, y, -26 + i * 7, "#2f6b9a", 0.62);
+    return flying && i === thrown.length - 1 ? `<g class="flying"><g class="stuck" style="transform-origin:${x}px ${y}px">${body}</g></g>` : body;
   }).join("");
   // What the players typed stays text, and « @ » is the mark of the card's id.
   const plain = (v) => esc(v).replaceAll("@", "&#64;");

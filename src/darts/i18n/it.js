@@ -11,6 +11,7 @@ export default {
   ed_title: "Titolo",
   ed_layout: "Layout",
   ed_mode: "Modalità",
+  ed_animations: "Animazioni",
   ed_illustration: "Mostra illustrazione",
   ed_illustration_theme: "Tema dell'illustrazione",
   ed_zoom: "Pulsante dettagli",

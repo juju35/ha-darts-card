@@ -11,6 +11,7 @@ export default {
   ed_title: "Τίτλος",
   ed_layout: "Διάταξη",
   ed_mode: "Λειτουργία",
+  ed_animations: "Κινούμενα σχέδια",
   ed_illustration: "Εμφάνιση εικονογράφησης",
   ed_illustration_theme: "Θέμα εικονογράφησης",
   ed_zoom: "Κουμπί λεπτομερειών",

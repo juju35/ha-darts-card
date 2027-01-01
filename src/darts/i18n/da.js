@@ -11,6 +11,7 @@ export default {
   ed_title: "Titel",
   ed_layout: "Layout",
   ed_mode: "Spiltilstand",
+  ed_animations: "Animationer",
   ed_illustration: "Vis illustration",
   ed_illustration_theme: "Illustrationstema",
   ed_zoom: "Detaljeknap",

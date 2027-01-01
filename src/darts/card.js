@@ -185,6 +185,13 @@ export class DartsCard extends CardBase {
       .join("")}</div>`;
   }
 
+  // The last dart flies in when it is thrown: not when the card opens, nor when a dart is taken back.
+  _flying(thrown) {
+    const key = thrown.join();
+    if (key !== this._landed?.key) this._landed = { key, count: thrown.length, flying: thrown.length > (this._landed?.count ?? thrown.length) };
+    return this._landed.flying;
+  }
+
   _render() {
     if (!this._config) return;
     const cfg = this._config;
@@ -199,7 +206,7 @@ export class DartsCard extends CardBase {
     const pillTxt = m.mode === "cricket" ? "Cricket" : m.mode;
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"}`;
-    const art = cfg.illustration ? `${dartsScene({ night, uid: this._uid, ...slates(m) })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${dartsScene({ night, uid: this._uid, ...slates(m), flying: this._flying(m.turnDarts) })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(DT_ICONS.target)}</div>
         <div class="titles">

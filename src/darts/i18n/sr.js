@@ -11,6 +11,7 @@ export default {
   ed_title: "Наслов",
   ed_layout: "Приказ",
   ed_mode: "Режим игре",
+  ed_animations: "Анимације",
   ed_illustration: "Прикажи илустрацију",
   ed_illustration_theme: "Тема илустрације",
   ed_zoom: "Дугме за детаље",

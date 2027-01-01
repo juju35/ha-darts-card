@@ -11,6 +11,7 @@ export default {
   ed_title: "Título",
   ed_layout: "Diseño",
   ed_mode: "Modo de juego",
+  ed_animations: "Animaciones",
   ed_illustration: "Mostrar ilustración",
   ed_illustration_theme: "Tema de la ilustración",
   ed_zoom: "Botón de detalle",

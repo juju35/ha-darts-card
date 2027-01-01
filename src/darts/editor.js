@@ -3,6 +3,7 @@ import { words } from "./base.js";
 const EDITOR_DEFAULTS = {
   layout: "board",
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   mode: "501",
   zoom: true,
@@ -53,6 +54,7 @@ export class DartsCardEditor extends HTMLElement {
       select("layout", ["board", "cricket", "leaderboard"], "layout_"),
       select("mode", ["301", "501", "cricket"], "mode_"),
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];
