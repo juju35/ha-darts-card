@@ -1,0 +1,12 @@
+import "./card-picker.js";
+import "./darts/i18n/strings.js";
+import "./darts/base.js";
+import "./darts/saved.js";
+import "./darts/model.js";
+import "./darts/styles.js";
+import "./darts/scene-kit.js";
+import "./darts/scene.js";
+import "./darts/card.js";
+import "./darts/mini.js";
+import "./darts/editor.js";
+import "./darts/register.js";
