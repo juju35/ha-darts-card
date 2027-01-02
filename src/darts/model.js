@@ -38,7 +38,9 @@ export function readMatch(kept, players) {
     m.players.every((p, i) => p?.name === players[i] && count(p.score) && count(p.darts) && count(p.pointsScored) && p.marks && typeof p.marks === "object") &&
     count(m.turn) &&
     m.turn < players.length &&
-    Array.isArray(m.turnDarts);
+    Array.isArray(m.turnDarts) &&
+    m.turnDarts.length <= (m.winner ? 3 : 2) &&
+    (m.mode === "cricket" || !m.turnDarts.length || (count(m.turnStart?.score) && count(m.turnStart?.pointsScored)));
   return sound(kept) ? { ...structuredClone(kept), past: Array.isArray(kept.past) ? kept.past.filter(sound) : [] } : null;
 }
 
