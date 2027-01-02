@@ -33,3 +33,11 @@ test("a bust gives back the score of the start of the turn", () => {
   assert.equal(m.turn, 1);
   assert.equal(normalizeConfig({ layout: "cricket" }).mode, "cricket");
 });
+
+test("a saved turn must have the scores needed to restore a bust", () => {
+  const match = createMatch(["Alex"], "301");
+  applyDart(match, 20, 3);
+  assert.ok(mod.readMatch(match, ["Alex"]));
+  delete match.turnStart;
+  assert.equal(mod.readMatch(match, ["Alex"]), null);
+});

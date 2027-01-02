@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2027-01-02
+
+### Fixes
+- A damaged match kept in the browser is no longer resumed: a bust could not give the score back
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

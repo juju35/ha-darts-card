@@ -17,6 +17,7 @@ ${source}
 export {
   scoreHit,
   createMatch,
+  readMatch,
   applyDart,
   threeDartAvg,
   normalizeConfig,
