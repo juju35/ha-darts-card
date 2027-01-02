@@ -1,6 +1,6 @@
 {
   "name": "ha-darts-card",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Lovelace card for darts in Home Assistant: interactive dartboard for 301, 501 or Cricket and a household leaderboard",
   "repository": {
     "type": "git",
